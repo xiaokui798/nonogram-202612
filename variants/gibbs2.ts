@@ -52,5 +52,6 @@ for(let id of fs.readdirSync('/input')){
    }
  }
  fs.mkdirSync('/output/'+id);
- fs.writeFileSync('/output/'+id+'/solution.txt',state.map(v=>v?'#':'.').join('').match(new RegExp('.{'+w+'}','g')).join('\n'))
+ fs.writeFileSync('/output/'+id+'/solution.txt',answer.map(v=>v?'#':'.').join('').match(new RegExp('.{'+w+'}','g')).join('\n'))
 }
+
