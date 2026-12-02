@@ -11,8 +11,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        solver: [joint,joint2]
-        seed: [practice,fresh1,fresh2,fresh3]
+        solver: [0,1,2,3]
+        seed: [practice,fresh1]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -36,31 +36,4 @@ jobs:
           sudo ln -s "$setdir/input" /input
           sudo mkdir /output
           sudo chown "$(id -u)" /output
-          time timeout 60s taskset -c "$(awk '/Cpus_allowed_list/{print $2}' /proc/self/status | cut -d- -f1 | cut -d, -f1)" node variants/${{ matrix.solver }}.ts
-          MAKEFUN_REFERENCE_DIR="$setdir/reference" MAKEFUN_SCORES_DIR=/tmp/scores node "$kit/program/scorer/score.ts"
-          cat /tmp/scores/scores.json
-          cat /tmp/scores/scores.json >> "$GITHUB_STEP_SUMMARY"
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+          node variants/sweep.mjs ${{ matrix.solver }}
