@@ -11,7 +11,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        solver: [extended, restart, repair]
+        solver: [hybrid, hybrid7]
+        seed: [practice, fresh1, fresh2]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,11 +25,20 @@ jobs:
           curl -fsSL --retry 2 https://make.fun/c/nonogram-solver-01-run-20261202/kit -o /tmp/kit.tgz
           tar xzf /tmp/kit.tgz -C /tmp
           kit=/tmp/nonogram-solver-01-run-20261202-kit
-          sudo ln -s "$kit/practice/input" /input
+          setdir="$kit/practice"
+          if [[ "${{ matrix.seed }}" != practice ]]; then
+            mkdir /tmp/seed
+            seed=$(echo "${{ matrix.seed }}" | sha256sum | cut -d' ' -f1)
+            echo "{\"schema\":\"agent-fun/instance-seed/v1\",\"seed\":\"$seed\"}" >/tmp/seed/seed.json
+            setdir=/tmp/fresh
+            MAKEFUN_INPUT_DIR=/tmp/seed MAKEFUN_OUTPUT_DIR="$setdir" node "$kit/program/generator/draw.ts"
+          fi
+          sudo ln -s "$setdir/input" /input
           sudo mkdir /output
           sudo chown "$(id -u)" /output
           time timeout 60s taskset -c "$(awk '/Cpus_allowed_list/{print $2}' /proc/self/status | cut -d- -f1 | cut -d, -f1)" node variants/${{ matrix.solver }}.ts
-          MAKEFUN_REFERENCE_DIR="$kit/practice/reference" MAKEFUN_SCORES_DIR=/tmp/scores node "$kit/program/scorer/score.ts"
+          MAKEFUN_REFERENCE_DIR="$setdir/reference" MAKEFUN_SCORES_DIR=/tmp/scores node "$kit/program/scorer/score.ts"
           cat /tmp/scores/scores.json
           cat /tmp/scores/scores.json >> "$GITHUB_STEP_SUMMARY"
+
 
