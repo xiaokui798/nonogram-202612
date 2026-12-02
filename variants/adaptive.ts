@@ -16,7 +16,13 @@ function repair(w,h,clues,saved,depth,confidence){
   });
   for(const gap of [-3,-2,-1,0,1,3,6]){
     let visits=0;
-    const grid=Uint8Array.from(saved,(v,p)=>gap<0?(Math.abs(confidence[p])<(-gap===3?2:-gap===2?6:12) || (mistaken[0].some(y=>Math.abs(y-Math.floor(p/w))<=1) && mistaken[1].some(x=>Math.abs(x-p%w)<=1))?3:1+v:mistaken[0].some(y=>Math.abs(y-Math.floor(p/w))<=gap)||mistaken[1].some(x=>Math.abs(x-p%w)<=gap)?unknown:1+v);
+    const grid=Uint8Array.from(saved,(v,p)=>{
+      const distance=gap<0?1:gap;
+      const row=mistaken[0].some(y=>Math.abs(y-Math.floor(p/w))<=distance);
+      const col=mistaken[1].some(x=>Math.abs(x-p%w)<=distance);
+      const free=gap<0?(Math.abs(confidence[p])<[12,6,2][-gap-1] || (row&&col)):(row||col);
+      return free?unknown:1+v;
+    });
     function search(g,queue){
       if(++visits>depth)return;
       const pending=new Set(queue);
@@ -130,5 +136,6 @@ for(const id of fs.readdirSync('/input')){
   fs.mkdirSync('/output/'+id,{recursive:true});
   fs.writeFileSync('/output/'+id+'/solution.txt',Array.from({length:h},(_,y)=>Array.from(grid.subarray(y*w,(y+1)*w),v=>v?'#':'.').join('')).join('\n'));
 }
+
 
 
