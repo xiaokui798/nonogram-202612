@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        solver: [native,gentle,rhythm,alternating]
+        solver: [relay,equal,greedy]
         seed: [practice,dec-validation-07,dec-validation-08,dec-validation-09,dec-validation-10,dec-validation-11]
     steps:
       - uses: actions/checkout@v4
