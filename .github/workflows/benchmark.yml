@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        solver: [equal900,equalfast,equal1500]
+        solver: [numdual,edge2000,budgetdual]
         seed: [practice,fold-19bc,fold-e93a,fold-88f4,fold-974f]
     steps:
       - uses: actions/checkout@v4
