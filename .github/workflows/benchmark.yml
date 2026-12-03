@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        solver: [native,slackcycle,offset,mirror,second]
+        solver: [smallscan,scanreset,scansoft]
         seed: [practice,hold-792c,trial-7a41,trial-c7b0,trial-a842,trial-2b0f]
     steps:
       - uses: actions/checkout@v4
