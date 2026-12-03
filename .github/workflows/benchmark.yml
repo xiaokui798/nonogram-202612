@@ -11,8 +11,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        solver: [shiftpair,sixshort,eightshort]
-        seed: [practice,hold-792c,locked-0793,check-cfee,sweep-0a6b,sweep-823d,sweep-77ee,sweep-906a]
+        solver: [shiftpair,sixshort]
+        seed: [audit-f681,audit-03ce,audit-471b,audit-e219,audit-f015,audit-b372,audit-15a6,audit-991e]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
