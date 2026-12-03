@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        solver: [prefix,shiftpair]
+        solver: [frontier]
         seed: [practice,audit-b372,hold-792c]
     steps:
       - uses: actions/checkout@v4
