@@ -11,8 +11,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        solver: [conserve,band]
-        seed: [practice,fresh2,fresh3,unseen5,dec-validation-09,dec-validation-11]
+        solver: [skip,escape]
+        seed: [practice,fresh2,fresh3,unseen5,dec-validation-09,dec-validation-10]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
