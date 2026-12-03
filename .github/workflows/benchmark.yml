@@ -11,8 +11,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        solver: [pathdp,pathdual]
-        seed: [practice,hold-792c,locked-a24e]
+        solver: [fourpass,leanpass,widepass]
+        seed: [practice,hold-792c,paired-3f19,paired-602e,paired-7cbb,paired-e69f,paired-063e,paired-229a]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
