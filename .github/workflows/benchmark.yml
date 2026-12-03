@@ -11,8 +11,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        solver: [multistart,cooldown]
-        seed: [practice,hold-792c,trial-a842,trial-c7b0,blind-0aa35,blind-1d920]
+        solver: [native,cooldown,fourpass]
+        seed: [practice,hold-792c,locked-b036,locked-a24e,locked-563c,locked-02d9,locked-b07a,locked-63ed,locked-0793,locked-ef49]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
