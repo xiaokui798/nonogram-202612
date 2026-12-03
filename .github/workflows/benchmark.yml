@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        solver: [native,slack,slackshift,slackcycle]
+        solver: [verify,bounded]
         seed: [hold-792c,practice,blind-1d920,blind-b93ad,blind-0aa35,blind-bc79f]
     steps:
       - uses: actions/checkout@v4
