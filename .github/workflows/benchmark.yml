@@ -11,8 +11,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        solver: [light,late,switch]
-        seed: [practice,fresh2,fresh3,unseen5,dec-validation-09,dec-validation-10]
+        solver: [native,shiftcompact,latecompact]
+        seed: [practice,hold-792c,hold-c573,hold-e308,hold-2fb9,hold-b535,hold-1a97]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
