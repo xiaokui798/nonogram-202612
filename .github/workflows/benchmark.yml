@@ -11,8 +11,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        solver: [smallscan,scanreset,scansoft]
-        seed: [practice,hold-792c,trial-7a41,trial-c7b0,trial-a842,trial-2b0f]
+        solver: [multistart,cooldown]
+        seed: [practice,hold-792c,trial-a842,trial-c7b0,blind-0aa35,blind-1d920]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
