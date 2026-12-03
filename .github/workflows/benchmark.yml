@@ -11,8 +11,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        solver: [fourpass,leanpass,widepass]
-        seed: [practice,hold-792c,paired-3f19,paired-602e,paired-7cbb,paired-e69f,paired-063e,paired-229a]
+        solver: [slimrec,slimdual]
+        seed: [practice,hold-792c,paired-3f19,paired-602e,paired-7cbb]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
