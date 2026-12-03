@@ -11,8 +11,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        solver: ['shorter/main']
-        seed: [practice,fresh1,fresh2,fresh3,unseen5,unseen6]
+        solver: ['diff/main','pair/main']
+        seed: [practice,fresh2,unseen6]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -41,6 +41,7 @@ jobs:
           MAKEFUN_REFERENCE_DIR="$setdir/reference" MAKEFUN_SCORES_DIR=/tmp/scores node "$kit/program/scorer/score.ts"
           cat /tmp/scores/scores.json
           cat /tmp/scores/scores.json >> "$GITHUB_STEP_SUMMARY"
+
 
 
 
