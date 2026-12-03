@@ -11,8 +11,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        solver: [pressure,rundue]
-        seed: [practice,audit-b372,hold-792c,wave-c27e,wave-183b,wave-f345,wave-922c]
+        solver: [mirrorline,mirrorcycle,shiftpair]
+        seed: [practice,fold-19bc,fold-e93a,fold-88f4,fold-974f]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
