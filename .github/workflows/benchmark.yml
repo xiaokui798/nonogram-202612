@@ -11,8 +11,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        solver: ['diff/main','pair/main']
-        seed: [practice,fresh2,unseen6]
+        solver: [mini]
+        seed: [practice,fresh1,fresh2,fresh3,unseen5,unseen6]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -37,10 +37,11 @@ jobs:
           sudo mkdir /output
           sudo chown "$(id -u)" /output
           docker pull node:22.18.0-bookworm-slim
-          time timeout 75s docker run --rm --network none --cpus 1 --memory 512m -v "$setdir/input:/input:ro" -v /output:/output -v "$PWD/variants:/entry:ro" node:22.18.0-bookworm-slim timeout 60s node /entry/${{ matrix.solver }}.ts
+          time timeout 75s docker run --rm --network none --cpus 1 --memory 512m -v "$setdir/input:/input:ro" -v /output:/output -v "$PWD/variants/${{ matrix.solver }}:/bot:ro" node:22.18.0-bookworm-slim timeout 60s node /bot/main.ts
           MAKEFUN_REFERENCE_DIR="$setdir/reference" MAKEFUN_SCORES_DIR=/tmp/scores node "$kit/program/scorer/score.ts"
           cat /tmp/scores/scores.json
           cat /tmp/scores/scores.json >> "$GITHUB_STEP_SUMMARY"
+
 
 
 
